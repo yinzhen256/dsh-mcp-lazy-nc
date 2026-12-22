@@ -6,7 +6,7 @@ const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8')
 const bundlePatch = await readFile(new URL('../cordis.patch.yml', import.meta.url), 'utf8')
 
 test('README installs this fork from a pinned GitHub release', () => {
-  assert.ok(readme.includes('github:yinzhen256/dsh-mcp-lazy-nc#v0.6.0'))
+  assert.ok(readme.includes('github:yinzhen256/dsh-mcp-lazy-nc#v0.6.1'))
   assert.doesNotMatch(readme, /github:leaforbook\/dsh-mcp-lazy/)
   assert.doesNotMatch(readme, /@xiaoyilin\/dsh-mcp-lazy/)
 })
@@ -19,7 +19,7 @@ test('bundle enables exactly one universal manager entry', () => {
 
 test('README explains universal takeover boundaries and safe opt-out', () => {
   for (const text of [
-    '0.6.0',
+    '0.6.1',
     'mode: manager',
     'mcp-lazy-manager',
     '兼容性准入',

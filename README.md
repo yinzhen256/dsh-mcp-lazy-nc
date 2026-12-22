@@ -1,10 +1,10 @@
 # DSH MCP Lazy · NC
 
-[![Tests](https://github.com/yinzhen256/dsh-mcp-lazy-nc/actions/workflows/test.yml/badge.svg)](https://github.com/yinzhen256/dsh-mcp-lazy-nc/actions/workflows/test.yml) [![Release](https://img.shields.io/github/v/release/yinzhen256/dsh-mcp-lazy-nc)](https://github.com/yinzhen256/dsh-mcp-lazy-nc/releases/latest) [![License: MIT-NC](https://img.shields.io/badge/fork-MIT--NC-orange)](LICENSE)
+[![Tests](https://github.com/yinzhen256/dsh-mcp-lazy-nc/actions/workflows/test.yml/badge.svg)](https://github.com/yinzhen256/dsh-mcp-lazy-nc/actions/workflows/test.yml) [![Release](https://img.shields.io/github/v/release/yinzhen256/dsh-mcp-lazy-nc)](https://github.com/yinzhen256/dsh-mcp-lazy-nc/releases/latest) [![License: MITNC-1.0](https://img.shields.io/badge/fork-MITNC--1.0-orange)](LICENSE)
 
 让 DeepSeek Harness 在需要时才把工具说明交给模型。**一个共享入口，每次最多显示 8 个 MCP 工具，回合结束自动收起。** 邮件和 ChatGPT 连接器也可以按组显示。
 
-这是 [leaforbook/dsh-mcp-lazy](https://github.com/leaforbook/dsh-mcp-lazy) 的独立非商业衍生版，非官方发行。当前版本 **0.6.0**，适配 DSH **0.3.0-rc.4**。运行时沿用上游包名以便替换，未发布到上游 npm 账号。
+这是 [leaforbook/dsh-mcp-lazy](https://github.com/leaforbook/dsh-mcp-lazy) 的独立衍生版，非官方发行。当前版本 **0.6.1**，适配 DSH **0.3.0-rc.4**。运行时沿用上游包名以便替换，未发布到上游 npm 账号。
 
 ## 效果
 
@@ -23,10 +23,10 @@
 
 建议先在测试 profile 验证。如已安装上游版，先记录原安装来源；两个版本共用 `@yilinxiao/dsh-mcp-lazy` 和 `mcp-lazy-manager`，不要并行安装。
 
-在 DSH 插件管理器中使用以下 GitHub 安装源，或从 [Releases](https://github.com/yinzhen256/dsh-mcp-lazy-nc/releases/tag/v0.6.0) 下载 `.tgz`，选择本地安装：
+在 DSH 插件管理器中使用以下 GitHub 安装源，或从 [Releases](https://github.com/yinzhen256/dsh-mcp-lazy-nc/releases/tag/v0.6.1) 下载 `.tgz`，选择本地安装：
 
 ```text
-github:yinzhen256/dsh-mcp-lazy-nc#v0.6.0
+github:yinzhen256/dsh-mcp-lazy-nc#v0.6.1
 ```
 
 按管理器提示应用或重启，然后新建会话。默认 bundle 会注册 `mode: manager`，无需复制密钥，也无需更改已有 MCP 服务器的启动命令。插件本身不安装 Horizon、邮件或连接器服务。
@@ -87,6 +87,10 @@ npm pack
 
 ## 许可与反馈
 
-上游原有代码 © 2026 leaforbook，保留 [MIT 原文](LICENSE.upstream)。本分支新增和修改的原创部分使用 [MIT-NC（MITNC）](LICENSE)，仅允许非商业使用；商业产品、付费服务及营利企业内部部署需另行取得书面授权。这是自定义源码可见许可，不是标准 MIT 或 OSI 开源许可。第三方依赖适用各自条款。
+**NC 指 No Claude，不是 Non-Commercial。** 本分支的原创修改采用 [MIT + NO CLAUDE License（MITNC-1.0）](LICENSE)，文本来自 [The Shop](https://github.com/the-shop/mitnc/blob/main/LICENSE)。上游原有代码 © 2026 leaforbook，继续适用[原 MIT 许可](LICENSE.upstream)。第三方依赖适用各自条款。
 
-[提交问题或咨询商业授权](https://github.com/yinzhen256/dsh-mcp-lazy-nc/issues/new)。反馈时请提供 DSH 版本、系统和最小复现步骤，不要提交令牌、私人邮件或完整配置。
+- 未被排除的用户可以商用、修改和销售，但须保留声明，并在再分发、转授权及衍生作品中延续第 2 条限制。
+- 第 2 条不向 Anthropic、关联方、代表其行事的人员及为其利益运行的相关系统授权。不得明知而向被排除方提供作品或衍生物。公开托管本身不构成违反。
+- 独立用户为自身而非 Anthropic 的目的可自行选择工具，包括 Claude；这不授予 Anthropic 留存、训练、评测或以其他方式使用作品的权利。完整条件以英文许可为准。
+
+[提交问题](https://github.com/yinzhen256/dsh-mcp-lazy-nc/issues/new)。反馈时请提供 DSH 版本、系统和最小复现步骤，不要提交令牌、私人邮件或完整配置。
