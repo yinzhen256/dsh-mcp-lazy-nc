@@ -1,0 +1,67 @@
+{
+  "name": "@yilinxiao/dsh-mcp-lazy",
+  "version": "0.6.0",
+  "description": "MCP lazy-loading, dynamic tool-loading, and Tool Router plugin for DeepSeek Harness with fail-open schema progressive disclosure: hide compatible MCP tool schemas until routed to reduce context bloat and save tokens, while explicit lazy connections stay warm. · DSH 的 MCP懒加载、动态加载工具与 Tool Router 插件：按需披露兼容 MCP Schema，减少工具过多造成的上下文膨胀和 Token 浪费；不兼容时保持直通，显式懒加载连接继续保温。",
+  "type": "module",
+  "main": "lib/index.js",
+  "license": "SEE LICENSE IN LICENSE",
+  "private": true,
+  "contributors": ["leaforbook (upstream)", "yinzhen256 (fork maintainer)"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yinzhen256/dsh-mcp-lazy-nc.git"
+  },
+  "homepage": "https://github.com/yinzhen256/dsh-mcp-lazy-nc#readme",
+  "bugs": {
+    "url": "https://github.com/yinzhen256/dsh-mcp-lazy-nc/issues"
+  },
+  "keywords": [
+    "deepseek",
+    "harness",
+    "dsh",
+    "dsh-plugin",
+    "mcp",
+    "model-context-protocol",
+    "lazy-loading",
+    "token-saving",
+    "token-savings",
+    "context-optimization",
+    "tool-schema",
+    "tool-router",
+    "mcp-router",
+    "on-demand-tools",
+    "progressive-disclosure"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "prepublishOnly": "npm test"
+  },
+  "dependencies": {
+    "@deepseek-ai/schemastery": "^3.20.1",
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "zod": "^4.4.3"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-subprocess": "^0.3.0-rc.4",
+    "@deepseek-ai/dsh-tools": "^0.3.0-rc.4"
+  },
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "LICENSE",
+    "LICENSE.upstream",
+    "cordis.patch.yml"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "node": "^24.22.3 || >=26.13.1",
+    "dsh": "^0.3.0-rc.4"
+  }
+}

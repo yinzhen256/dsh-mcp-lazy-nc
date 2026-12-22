@@ -1,0 +1,40 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [24.22.3, 26.13.1]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+      - run: npm ci --legacy-peer-deps --ignore-scripts
+      - run: npm test
+
+  dsh-compat:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        dsh-version: [0.3.0-rc.4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.22.3
+          cache: npm
+      - run: npm ci --legacy-peer-deps --ignore-scripts
+      - run: npm install --no-save --ignore-scripts @deepseek-ai/dsh@${{ matrix.dsh-version }} @deepseek-ai/dsh-tools@${{ matrix.dsh-version }} @deepseek-ai/dsh-subprocess@${{ matrix.dsh-version }}
+      - run: node --test test/dsh-version-compat.test.mjs
+        env:
+          DSH_COMPAT_VERSION: ${{ matrix.dsh-version }}
