@@ -1,6 +1,12 @@
 MIT + NO CLAUDE License (MITNC-1.0)
 SPDX-License-Identifier: LicenseRef-MITNC-1.0
 
+License template: Copyright (c) 2026 The Shop, created by @lotar_vk
+Original license: https://github.com/the-shop/mitnc/blob/main/LICENSE
+
+This license applies to the original contributions in this fork only.
+Upstream code by leaforbook remains under MIT (see LICENSE.upstream).
+
 Copyright (c) 2026 yinzhen256
 
 Permission is hereby granted, free of charge, to any person or entity —

@@ -1,6 +1,6 @@
 # DSH MCP Lazy · NC
 
-[![Tests](https://github.com/yinzhen256/dsh-mcp-lazy-nc/actions/workflows/test.yml/badge.svg)](https://github.com/yinzhen256/dsh-mcp-lazy-nc/actions/workflows/test.yml) [![Release](https://img.shields.io/github/v/release/yinzhen256/dsh-mcp-lazy-nc)](https://github.com/yinzhen256/dsh-mcp-lazy-nc/releases/latest) [![License: MITNC-1.0](https://img.shields.io/badge/fork-MITNC--1.0-orange)](LICENSE)
+[![Tests](https://github.com/yinzhen256/dsh-mcp-lazy-nc/actions/workflows/test.yml/badge.svg)](https://github.com/yinzhen256/dsh-mcp-lazy-nc/actions/workflows/test.yml) [![Release](https://img.shields.io/github/v/release/yinzhen256/dsh-mcp-lazy-nc)](https://github.com/yinzhen256/dsh-mcp-lazy-nc/releases/latest) [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
 
 让 DeepSeek Harness 在需要时才把工具说明交给模型。**一个共享入口，每次最多显示 8 个 MCP 工具，回合结束自动收起。** 邮件和 ChatGPT 连接器也可以按组显示。
 
@@ -91,7 +91,9 @@ npm pack
 
 ## 许可与反馈
 
-**NC 指 No Claude，不是 Non-Commercial。** 本分支的原创修改采用 [MIT + NO CLAUDE License（MITNC-1.0）](LICENSE)，文本来自 [The Shop](https://github.com/the-shop/mitnc/blob/main/LICENSE)。上游原有代码 © 2026 leaforbook，继续适用[原 MIT 许可](LICENSE.upstream)。第三方依赖适用各自条款。
+**协议来源**：MIT + NO CLAUDE License（MITNC-1.0）由 [The Shop](https://github.com/the-shop/mitnc) 发布，原作者为 [@lotar_vk](https://x.com/lotar_vk)。[查看协议原文](https://github.com/the-shop/mitnc?tab=License-1-ov-file)。NC 指 No Claude，不是 Non-Commercial。
+
+**项目版权**：本分支原创改动 © 2026 yinzhen256，采用 [MITNC-1.0](LICENSE)。上游原有代码 © 2026 leaforbook，继续适用[原 MIT 许可](LICENSE.upstream)。第三方依赖适用各自条款。
 
 - 未被排除的用户可以商用、修改和销售，但须保留声明，并在再分发、转授权及衍生作品中延续第 2 条限制。
 - 第 2 条不向 Anthropic、关联方、代表其行事的人员及为其利益运行的相关系统授权。不得明知而向被排除方提供作品或衍生物。公开托管本身不构成违反。
