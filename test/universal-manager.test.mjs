@@ -298,14 +298,22 @@ test('large MCP catalogs reveal bounded matches or explicit names and refresh sa
   dispose()
 })
 
-test('native groups switch independently of the Windows bridge and ordinary tools', async () => {
+test('hot reload adopts existing agents; native groups leave core tools untouched', async () => {
   const host = createHost()
-  const base = [ROUTER_TOOL_NAME, 'windows_desktop', 'mcp__windows__Click', 'read_document', 'agentmail_other']
-  for (const name of [...base.slice(1), 'agentmail_list', 'agentmail_send', 'chatgpt_connectors_call']) host.register(eagerTool(name, 'fixture'))
+  const base = [ROUTER_TOOL_NAME, 'read_document', 'agentmail_other', 'subagent_implement', 'pwsh', 'read_image']
+  const groups = { '@schedule': ['schedule_create', 'schedule_edit', 'schedule_view', 'schedule_list'], '@workflow': ['workflow'], '@plugin': ['plugin_manager'], '@image': ['agy_image', 'agy_tool'], '@codex': ['codex_subscription_preferences'] }
+  const desktop = ['windows_desktop', 'windows_mcp_doctor', 'mcp__windows__Click']
+  for (const name of [...base.slice(1), ...Object.values(groups).flat(), ...desktop, 'mcp__windows__Type', 'agentmail_list', 'agentmail_send', 'chatgpt_connectors_call']) host.register(eagerTool(name, 'fixture'))
   const dispose = install(host)
   const agent = host.createAgent('native')
-  host.emit('agent/created', { agent })
+  host.emit('agent/turn-stopping', { agent })
   assert.deepEqual(host.visibleNames(agent), [...base].sort())
+  for (const [serverName, tools] of Object.entries(groups)) {
+    await host.call(agent, ROUTER_TOOL_NAME, { serverName, query: serverName })
+    assert.deepEqual(host.visibleNames(agent), [...base, ...tools].sort())
+  }
+  await host.call(agent, ROUTER_TOOL_NAME, { serverName: '@desktop', query: 'click', names: ['Click'] })
+  assert.deepEqual(host.visibleNames(agent), [...base, ...desktop].sort())
   await host.call(agent, ROUTER_TOOL_NAME, { query: '邮件' })
   assert.deepEqual(host.visibleNames(agent), [...base, 'agentmail_list', 'agentmail_send'].sort())
   await host.call(agent, ROUTER_TOOL_NAME, { query: '连接器', serverName: '@connectors' })

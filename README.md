@@ -4,7 +4,7 @@
 
 让 DeepSeek Harness 在需要时才把工具说明交给模型。**一个共享入口，每次最多显示 8 个 MCP 工具，回合结束自动收起。** 邮件和 ChatGPT 连接器也可以按组显示。
 
-这是 [leaforbook/dsh-mcp-lazy](https://github.com/leaforbook/dsh-mcp-lazy) 的独立衍生版，非官方发行。当前版本 **0.6.1**，适配 DSH **0.3.0-rc.4**。运行时沿用上游包名以便替换，未发布到上游 npm 账号。
+这是 [leaforbook/dsh-mcp-lazy](https://github.com/leaforbook/dsh-mcp-lazy) 的独立衍生版，非官方发行。当前版本 **0.7.0**，适配 DSH **0.3.0-rc.4**。运行时沿用上游包名以便替换，未发布到上游 npm 账号。
 
 ## 效果
 
@@ -23,10 +23,10 @@
 
 建议先在测试 profile 验证。如已安装上游版，先记录原安装来源；两个版本共用 `@yilinxiao/dsh-mcp-lazy` 和 `mcp-lazy-manager`，不要并行安装。
 
-在 DSH 插件管理器中使用以下 GitHub 安装源，或从 [Releases](https://github.com/yinzhen256/dsh-mcp-lazy-nc/releases/tag/v0.6.1) 下载 `.tgz`，选择本地安装：
+在 DSH 插件管理器中使用以下 GitHub 安装源，或从 [Releases](https://github.com/yinzhen256/dsh-mcp-lazy-nc/releases/tag/v0.7.0) 下载 `.tgz`，选择本地安装：
 
 ```text
-github:yinzhen256/dsh-mcp-lazy-nc#v0.6.1
+github:yinzhen256/dsh-mcp-lazy-nc#v0.7.0
 ```
 
 按管理器提示应用或重启，然后新建会话。默认 bundle 会注册 `mode: manager`，无需复制密钥，也无需更改已有 MCP 服务器的启动命令。插件本身不安装 Horizon、邮件或连接器服务。
@@ -54,9 +54,13 @@ github:yinzhen256/dsh-mcp-lazy-nc#v0.6.1
 - `query` 必填。推荐用英文关键词；不指定 `serverName` 时，路由按名称和说明选择服务器。匹配不唯一时请明确指定服务器。
 - `names` 支持 1–8 个精确短名或完整工具名。只查询服务器名时按目录顺序最多显示 8 个。小目录的关键词未命中时可能显示整个小目录。
 - `@mail` 包含 AgentMail 的 6 个工具；`@connectors` 包含搜索、描述、调用 3 个工具。仅已注册的工具可用。切换组会替换上次选择，不会自动收发邮件或调用外部应用。
-- `windows` 命名空间由 Windows-MCP 自己管理。本插件不改变桌面权限，不关闭官方 CUA，也不修复第三方桌面插件的兼容性问题。
+- `@schedule` 定时任务、`@workflow` 多代理工作流、`@plugin` 插件管理、`@image` Antigravity 生图、`@codex` 订阅偏好。例如 `{"serverName":"@schedule","query":"定时"}`。普通子代理、文件与终端工具保持可见。
+- `@desktop` 是 `windows` 的别名。可用 `{"serverName":"@desktop","query":"截图","names":["Snapshot","Screenshot"]}`。除匹配工具外保留已注册的桌面入口和诊断工具。先通过 Windows-MCP 会话授权，再调用 `windows_desktop` 揭示需要的工具。路由本身不授予桌面权限。
+- 热更新前已存在的 Agent 在首次使用路由或本回合结束时纳入管理。安装包可使用本地 `npm pack` 构建，GitHub 标签仅在发布后可用。
 
 ## 兼容性准入与安全边界
+
+**0.7.0 已知限制：** 在 DSH 0.3.0-rc.4 的桌面会话实测中，`@schedule`、`@workflow` 和 `@plugin` 未匹配。若原生工具已直接可见，请直接调用，无需重复激活。模拟目录测试不能代表实际会话的上下文节省量。
 
 | 来源 | 行为 |
 | --- | --- |

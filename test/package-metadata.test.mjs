@@ -8,9 +8,9 @@ const bundlePatch = await readFile(new URL('../cordis.patch.yml', import.meta.ur
 
 test('fork keeps the bundle ID without publishing under the upstream npm scope', () => {
   assert.equal(pkg.name, '@yilinxiao/dsh-mcp-lazy')
-  assert.equal(pkg.version, '0.6.1')
-  assert.equal(lock.version, '0.6.1')
-  assert.equal(lock.packages[''].version, '0.6.1')
+  assert.equal(pkg.version, '0.7.0')
+  assert.equal(lock.version, '0.7.0')
+  assert.equal(lock.packages[''].version, '0.7.0')
   assert.equal(pkg.engines.dsh, '^0.3.0-rc.4')
   assert.equal(pkg.peerDependencies['@deepseek-ai/dsh-tools'], '^0.3.0-rc.4')
   assert.equal(pkg.peerDependencies['@deepseek-ai/dsh-subprocess'], '^0.3.0-rc.4')

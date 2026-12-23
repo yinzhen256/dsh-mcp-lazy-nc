@@ -57,7 +57,7 @@ function throwingRegistryAdapter(identity, {
             throw new Error('tool disposer failed')
           }
           if (definitions.get(definition.name) === definition) definitions.delete(definition.name)
-          if (definition.description === '按需显示 MCP 工具（英文关键词或 names，最多 8 个）、邮件 agentmail（serverName: @mail）或应用连接器（@connectors）。再次选择替换上次结果，回合结束收起。' && throwSharedDisposeOnce) {
+          if (definition.description === '按需显示 MCP（英文关键词或 names，最多8个）或指定 serverName：@desktop 桌面、@schedule 定时、@workflow 编排、@plugin 插件、@image 生图、@codex 偏好、@mail 邮件、@connectors 连接器。切换替换，回合结束收起。' && throwSharedDisposeOnce) {
             throwSharedDisposeOnce = false
             throw new Error('shared disposer failed')
           }
@@ -624,7 +624,7 @@ function fiberRegistryAdapter(identity, fiberName, state, {
         if (state.definitions.get(definition.name)?.definition === definition) {
           state.definitions.delete(definition.name)
         }
-        if (definition.description === '按需显示 MCP 工具（英文关键词或 names，最多 8 个）、邮件 agentmail（serverName: @mail）或应用连接器（@connectors）。再次选择替换上次结果，回合结束收起。' && throwSharedDisposeOnce) {
+        if (definition.description === '按需显示 MCP（英文关键词或 names，最多8个）或指定 serverName：@desktop 桌面、@schedule 定时、@workflow 编排、@plugin 插件、@image 生图、@codex 偏好、@mail 邮件、@connectors 连接器。切换替换，回合结束收起。' && throwSharedDisposeOnce) {
           throwSharedDisposeOnce = false
           throw new Error(`${fiberName} shared disposer failed`)
         }
@@ -785,7 +785,7 @@ test('removing the shared-router owner transfers publication despite its throwin
   assert.equal(state.definitions.get(ROUTER_TOOL_NAME).fiberName, 'second')
   assert.doesNotThrow(() => unregisterFirst())
   assert.equal(
-    state.disposals.filter(([fiber, description]) => fiber === 'first' && description === '按需显示 MCP 工具（英文关键词或 names，最多 8 个）、邮件 agentmail（serverName: @mail）或应用连接器（@connectors）。再次选择替换上次结果，回合结束收起。').length,
+    state.disposals.filter(([fiber, description]) => fiber === 'first' && description === '按需显示 MCP（英文关键词或 names，最多8个）或指定 serverName：@desktop 桌面、@schedule 定时、@workflow 编排、@plugin 插件、@image 生图、@codex 偏好、@mail 邮件、@connectors 连接器。切换替换，回合结束收起。').length,
     1
   )
 
@@ -806,7 +806,7 @@ test('removing a native collision owner restores the shared router through a sur
   assert.equal(state.definitions.get(ROUTER_TOOL_NAME).definition.description, 'native collision tool')
   assert.throws(() => unregisterFirst(), /first native disposer failed/)
   assert.equal(state.definitions.get(ROUTER_TOOL_NAME).fiberName, 'second')
-  assert.equal(state.definitions.get(ROUTER_TOOL_NAME).definition.description, '按需显示 MCP 工具（英文关键词或 names，最多 8 个）、邮件 agentmail（serverName: @mail）或应用连接器（@connectors）。再次选择替换上次结果，回合结束收起。')
+  assert.equal(state.definitions.get(ROUTER_TOOL_NAME).definition.description, '按需显示 MCP（英文关键词或 names，最多8个）或指定 serverName：@desktop 桌面、@schedule 定时、@workflow 编排、@plugin 插件、@image 生图、@codex 偏好、@mail 邮件、@connectors 连接器。切换替换，回合结束收起。')
 
   assert.doesNotThrow(() => disposeNative())
   assert.equal(
